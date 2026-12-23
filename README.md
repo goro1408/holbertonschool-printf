@@ -1,30 +1,45 @@
-# holbertonschool-printf
+# printf in C
 
-## Overview
-This repository contains the implementation of a custom `printf` function developed for a Holberton School project. The function produces output according to a format, using various format specifiers such as `%s`, `%c`, `%d`, and `%i`.
+A version of the C `printf` function, written as a Holberton School project in
+July 2024. (Holberton School, June 2024 to February 2025.)
 
-## Function Prototype
-```c
-int _printf(const char *format, ...);
+## What it supports
 
-#include "main.h"
+| Type | Specifiers |
+|---|---|
+| Characters and strings | `%c` `%s` `%%` |
+| Numbers | `%d` `%i` `%u` `%o` `%x` `%X` |
+| Addresses | `%p` |
+| Extras that `printf` does not have | `%b` binary, `%r` reversed string, `%R` ROT13, `%S` shows hidden characters as hex |
 
-gcc -Wall -Wextra -Werror -pedantic -std=gnu89 -Wno-format *.c
+It also handles the `-`, `+`, `0`, `#` and space flags, field width, precision,
+and the `l` and `h` sizes. It returns the number of characters it printed.
 
-#include "main.h"
+## Build and run
 
-int main(void) {
-    _printf("Character: %c\n", 'A');
-    _printf("String: %s\n", "Hello, Holberton!");
-    _printf("Integer: %d\n", 123);
-    _printf("Unsigned Integer: %u\n", 123);
-    _printf("Octal: %o\n", 123);
-    _printf("Hexadecimal: %x\n", 123);
-    _printf("Pointer: %p\n", (void *)main);
-    _printf("Percent sign: %%\n");
-    return 0;
-}
+```sh
+gcc -Wall -Wextra -Werror -pedantic -std=gnu89 -Wno-format *.c -o printf_demo
+./printf_demo
+```
 
+`main.c` prints most lines twice: once with `_printf` and once with the real
+`printf`, so you can compare them. Part of the output:
 
-This version includes more details on supported conversion specifiers, flags, width, precision, length modifiers, advanced usage examples, return values, and error handling. Feel free to further customize this `README.md` file or let me know if there are any specific details you'd like to add.
+```
+Negative:[-762534]
+Unsigned hexadecimal:[800003ff, 800003FF]
+Reversed:[olleH]
+ROT13:[Uryyb]
+Binary:[1010]
+```
 
+## Where to look
+
+| File | What it does |
+|---|---|
+| `_printf.c` | Reads the format string and buffers plain text |
+| `handle_print.c` | Picks the function for each specifier |
+| `get_flags.c`, `get_width.c`, `get_precision.c`, `get_size.c` | Read the options |
+| `functions1.c`, `functions2.c`, `print_functions.c` | Convert each type |
+| `write_handlers.c` | Adds padding and signs, then writes |
+| `man_3_printf` | Manual page. Open it with `man ./man_3_printf` |
