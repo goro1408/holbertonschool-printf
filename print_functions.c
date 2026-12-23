@@ -126,7 +126,7 @@ int print_int(va_list types, char buffer[],
 
 	if (n < 0)
 	{
-		num = (unsigned long int)((-1) * n);
+		num = -(unsigned long int)n;
 		is_negative = 1;
 	}
 
